@@ -16,6 +16,8 @@ GPA_POINTS = {
     "F": 0.0,
 }
 
+PASSING_SCORE = 60
+
 
 def calculate_letter_grade(score: float) -> str:
     """Convert a numeric score to a letter grade.
@@ -41,6 +43,23 @@ def calculate_letter_grade(score: float) -> str:
         return "D"
     else:
         return "F"
+
+
+def is_passing(score: float) -> bool:
+    """Check whether a numeric score meets the passing threshold.
+
+    Args:
+        score: Numeric score between 0 and 100.
+
+    Returns:
+        True if score is 60 or above, False otherwise.
+
+    Raises:
+        ValueError: If score is outside the range 0 to 100.
+    """
+    if score < 0 or score > 100:
+        raise ValueError(f"Score must be between 0 and 100, got {score}")
+    return score >= PASSING_SCORE
 
 
 def calculate_average(scores: list[float]) -> float:
