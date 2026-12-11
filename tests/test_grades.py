@@ -44,6 +44,9 @@ def test_is_passing_boundary_exactly_60_returns_true():
 def test_is_passing_just_below_60_returns_false():
     assert is_passing(59.9) is False
 
+def test_is_passing_zero_returns_false():
+    assert is_passing(0) is False
+
 def test_is_passing_invalid_above_100_raises():
     with pytest.raises(ValueError):
         is_passing(110)
